@@ -67,13 +67,20 @@ public class MoviesController {
         }
         
         // Add search parameters back to model for form persistence
-        model.addAttribute("searchName", name != null ? name : "");
-        model.addAttribute("searchId", id != null ? id.toString() : "");
-        model.addAttribute("searchGenre", genre != null ? genre : "");
-        model.addAttribute("allGenres", movieService.getAllGenres());
-        model.addAttribute("isSearchResult", true);
+        addSearchAttributesToModel(model, name, id, genre);
         
         return "movies";
+    }
+
+    /**
+     * Optimized helper method to add search-related attributes to the model
+     */
+    private void addSearchAttributesToModel(org.springframework.ui.Model model, String name, Long id, String genre) {
+        model.addAttribute("searchName", name == null ? "" : name);
+        model.addAttribute("searchId", id == null ? "" : id.toString());
+        model.addAttribute("searchGenre", genre == null ? "" : genre);
+        model.addAttribute("allGenres", movieService.getAllGenres());
+        model.addAttribute("isSearchResult", true);
     }
 
     /**
